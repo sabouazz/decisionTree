@@ -7,4 +7,7 @@ class Arbre:
         self.noeud_parent = noeud_parent
 
 def fit(self, X, y):
-    self.noeud_parent.split(X, y)
+    self.noeud_parent.split(X, y, self.max_depth)
+
+def afficher_arbre(self):
+    self.noeud_parent.afficher_noeud()

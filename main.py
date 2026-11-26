@@ -1,6 +1,7 @@
 from decisionTree.Noeud import Noeud  
 from decisionTree.Arbre import Arbre  
 from decisionTree.Test import Test 
+from utilitaires import best_split
 
 ###################### Imports utiles ########################
 
@@ -82,3 +83,4 @@ max_depth = 5
 min_sample_leaf = 3
 noeud_parent = Noeud(0, NULL, NULL, NULL)
 mon_arbre = Arbre(max_depth, min_sample_leaf, noeud_parent) 
+mon_arbre.fit(X_train, y_train) 

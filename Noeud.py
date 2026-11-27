@@ -15,7 +15,8 @@ class Noeud:
         if max_depth == 0:
             return
 
-        feature = random.choice(X.columns)
+        #feature = random.choice(X.columns)
+        feature = self.find_best_feature(X,y)
         signe, seuil, indexeG, indexeD = self.best_split(X, y, feature)
 
         self.test = Test(feature, signe, seuil)
@@ -81,7 +82,6 @@ class Noeud:
         left_idx = X.index[mask]
         right_idx = X.index[~mask]
 
-        print(threshold)
         return sign, threshold, left_idx, right_idx
 
     def afficher_noeud(self, depth):
@@ -101,6 +101,26 @@ class Noeud:
         self.enfant_1.predict(X, gidx, y_to_fill)
         self.enfant_2.predict(X, didx, y_to_fill)
 
+    def find_best_feature(self,X, y):
+        best_score = 0
+        best_feature = X.columns[0]
+        print("cherche feature: ")
+        for col in X.columns:
+            X = X.sort_values(col)
+            y.reindex(X.index)
+            
+            I=pd.Series(y.reset_index(drop=True)[lambda x: x == 1].index).mean() + 0.5
+            M=len(y)/2
+            A=len(y)-sum(y)/2
+            score=abs(I-M)/abs(A-M)
+            print(f" {col}: A={A}, M={M}, I={I}, N={len(y)} -- score: {score}")
+            if score > best_score:
+                best_score = score
+                best_feature = col
+
+        print(f"best: {best_feature}")
+        return best_feature
+            
 
         
         

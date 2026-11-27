@@ -1,34 +1,18 @@
-from decisionTree.Noeud import Noeud  
-from decisionTree.Arbre import Arbre  
-from decisionTree.Test import Test 
-from utilitaires import best_split
+from Noeud import Noeud  
+from Arbre import Arbre  
+from Test import Test 
+
 
 ###################### Imports utiles ########################
 
 #generiques
 import numpy as np
 import pandas as pd
-import matplotlib.pyplot as plt
-from matplotlib import rcParams
-%matplotlib inline
+
 import datetime
 
-#plots
-from sklearn.tree import plot_tree
 
-#linear regression
-from sklearn.linear_model import LinearRegression
-from sklearn.metrics import mean_squared_error
-#dummy
-from sklearn.dummy import DummyRegressor
-from sklearn.dummy import DummyClassifier
 
-#pre-traitements
-from sklearn.preprocessing import StandardScaler
-from sklearn.preprocessing import MinMaxScaler
-from sklearn.preprocessing import OneHotEncoder
-from sklearn.compose import ColumnTransformer
-from sklearn.pipeline import Pipeline
 
 #standardisation, entrainement, k-cross validation
 from sklearn.model_selection import train_test_split
@@ -49,13 +33,6 @@ from sklearn.neighbors import KNeighborsClassifier
 from sklearn.tree import DecisionTreeClassifier
 from sklearn.ensemble import RandomForestClassifier
 
-import xgboost as xgb
-
-#Clusters
-from sklearn.cluster import KMeans, SpectralClustering, AgglomerativeClustering
-from sklearn.decomposition import PCA
-from sklearn.manifold import TSNE
-from scipy.cluster.hierarchy import dendrogram, linkage
 
 #métriques
 from sklearn.metrics import (
@@ -67,20 +44,33 @@ from sklearn.metrics import (
     average_precision_score
 )
 
-from sklearn.metrics import silhouette_score
-
 
 ######################## Main ##########################
 
 
+#df = pd.read_csv('traction.csv', sep = ";")
 df = pd.read_csv('traction.csv', sep = ";")
+df_test = pd.read_csv('traction_test.csv', sep = ";")
+X_test = df_test.drop(columns=['traction'])
+y_test = df_test['traction']
 X = df.drop(columns=['traction'])
 y = df['traction']
-X_train, X_test, y_train, y_test = train_test_split(X, y, random_state = 42, 
-                                                    test_size = 0.3, stratify=y)
+#X_train, X_test, y_train, y_test = train_test_split(X, y, random_state = 42, 
+#                                                    test_size = 0.3, stratify=y)
 
+print(X)
+print(y)
 max_depth = 5
 min_sample_leaf = 3
-noeud_parent = Noeud(0, NULL, NULL, NULL)
-mon_arbre = Arbre(max_depth, min_sample_leaf, noeud_parent) 
-mon_arbre.fit(X_train, y_train) 
+
+mon_arbre = Arbre(max_depth, min_sample_leaf) 
+mon_arbre.fit(X, y) 
+mon_arbre.afficher_arbre()
+y_pred = mon_arbre.predict(X_test)
+print(y_pred)
+
+print("Accuracy :", accuracy_score(y_test, y_pred))
+print("Balanced accuracy :", balanced_accuracy_score(y_test, y_pred))
+print("Precision :", precision_score(y_test, y_pred))
+print("Recall :", recall_score(y_test, y_pred))
+print("F1-score :", f1_score(y_test, y_pred))
